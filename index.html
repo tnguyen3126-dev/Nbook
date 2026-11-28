@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>N-Book Kids 🌟 Học Vui Lớp 1 &amp; Lớp 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Confetti & Star Burst Overlay -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast-notification hidden" role="status" aria-live="polite"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button id="btn-home-logo" class="brand-logo-btn" type="button" title="Về Trang Chủ">
+          <span class="brand-mascot">🎒</span>
+          <div class="brand-text">
+            <span class="brand-title">N-Book Kids</span>
+            <span class="brand-subtitle">Học Vui Tiểu Học Lớp 1 &amp; Lớp 2</span>
+          </div>
+        </button>
+        <button id="btn-global-home" class="btn-3d btn-nav-home" type="button">
+          🏠 Trang chủ
+        </button>
+        <button id="btn-global-back" class="btn-3d btn-nav-back hidden" type="button">
+          ⬅️ Quay lại
+        </button>
+      </div>
+
+      <!-- Main Mode Navigation Pills -->
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button id="nav-btn-dashboard" class="btn-3d nav-pill active" type="button" data-view="dashboard">
+          📚 100 Tiết Học Lớp 1 &amp; 2
+        </button>
+        <button id="nav-btn-arcade" class="btn-3d nav-pill" type="button" data-view="arcade">
+          ⚡ Toán Nhanh &amp; 🏆 Huy Hiệu
+        </button>
+      </nav>
+
+      <!-- Student Quick Profile, Teacher Voice Mode & Audio Toggle -->
+      <div class="header-utilities">
+        <button id="btn-voice-mode" class="btn-3d btn-voice-mode" type="button" title="Chuyển chế độ Giọng Cô Giáo Tiếng Việt">
+          👩‍🏫 Giọng Cô Giáo (Chuẩn Tiếng Việt)
+        </button>
+
+        <button id="btn-profile-quick" class="profile-chip" type="button" title="Đổi hình đại diện và xem huy hiệu">
+          <span id="header-avatar" class="profile-avatar">🐱</span>
+          <div class="profile-meta">
+            <span id="header-nickname" class="profile-name">Bé Chăm Học</span>
+            <div class="profile-counters">
+              <span class="counter-pill star-counter" title="Tổng số sao đạt được">
+                ⭐ <strong id="header-stars">0</strong>
+              </span>
+              <span class="counter-pill streak-counter" title="Chuỗi ngày &amp; bài học liên tiếp">
+                🔥 <strong id="header-streak">1</strong>
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <button id="btn-sound-toggle" class="btn-3d btn-icon-sound" type="button" aria-label="Bật hoặc tắt âm thanh" title="Bật/Tắt âm thanh">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- Always-Accessible Top Grade Switcher Strip (Lớp 1 🐣 & Lớp 2 🐰) -->
+    <div class="top-grade-strip" role="navigation" aria-label="Chọn lớp nhanh">
+      <div class="top-grade-strip-inner" id="top-grade-switcher">
+        <!-- Dynamically populated by js/app.js for Lớp 1 🐣 & Lớp 2 🐰 -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="app-main">
+    <!-- ================================================================= -->
+    <!-- VIEW 1: CHỌN LỚP & MÔN HỌC (HOME / GRADE 1 & 2 DASHBOARD)         -->
+    <!-- ================================================================= -->
+    <section id="view-dashboard" class="app-view active-view" aria-label="Chọn Lớp và Môn Học">
+      <!-- Big Visual Grade Cards (Lớp 1 🐣 & Lớp 2 🐰) -->
+      <div class="section-heading-row">
+        <h1 class="section-main-title">🎈 Bé học Lớp 1 hay Lớp 2 nào? Chọn lớp của bé nhé!</h1>
+        <p class="section-sub-note">
+          Khám phá trọn bộ <strong>100 tiết học (500 câu hỏi tương tác)</strong> cùng <strong>👩‍🏫 Giọng Cô Giáo Dịu Dàng</strong> đọc bài cho bé!
+        </p>
+      </div>
+
+      <div id="grade-cards-grid" class="grade-cards-grid" role="tablist" aria-label="Danh sách Lớp 1 và Lớp 2">
+        <!-- Populated by js/app.js for Lớp 1 🐣 & Lớp 2 🐰 -->
+      </div>
+
+      <!-- Current Grade Hero Banner -->
+      <div id="current-grade-hero" class="current-grade-hero">
+        <!-- Populated by js/app.js -->
+      </div>
+
+      <!-- Subject Filter Pills + Quick Search (Tiết 1 -> Tiết 50) + Speed Math CTA -->
+      <div class="filter-toolbar">
+        <div id="subject-filter-pills" class="subject-filter-pills" role="tablist" aria-label="Lọc theo môn học">
+          <button class="btn-3d subject-pill active" type="button" data-subject="all">
+            ✨ Tất cả (50 tiết)
+          </button>
+          <button class="btn-3d subject-pill" type="button" data-subject="toan">
+            🔢 Toán học (20 tiết)
+          </button>
+          <button class="btn-3d subject-pill" type="button" data-subject="tieng-viet">
+            📚 Tiếng Việt (15 tiết)
+          </button>
+          <button class="btn-3d subject-pill" type="button" data-subject="khoa-hoc">
+            🌍 Tự nhiên &amp; Xã hội (15 tiết)
+          </button>
+        </div>
+
+        <button id="btn-quick-speed-math" class="btn-3d btn-speed-cta" type="button">
+          ⚡ Thử Thách Tính Nhanh 60 Giây
+        </button>
+      </div>
+
+      <!-- Quick Lesson Search & Lesson Range Jump Bar (Optimized for iPad Mini 2) -->
+      <div class="topic-search-toolbar">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">🔎</span>
+          <input
+            id="input-topic-search"
+            type="search"
+            class="topic-search-input"
+            placeholder="Tìm nhanh theo số tiết (1 - 50) hoặc tên bài học..."
+            aria-label="Tìm nhanh tiết học"
+          />
+          <button id="btn-clear-search" class="btn-3d btn-clear-search hidden" type="button">
+            ✖️ Xóa
+          </button>
+        </div>
+        <div class="topic-count-group">
+          <span class="voice-status-badge voice-status-label">👩‍🏫 Giọng Cô Giáo Dịu Dàng</span>
+          <span id="topic-count" class="topic-count-pill">Hiển thị 50 / 50 tiết</span>
+        </div>
+      </div>
+
+      <!-- Topics Grid -->
+      <div id="topics-container" class="topics-container">
+        <!-- Populated by js/app.js -->
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 2: BÀI HỌC & LUYỆN TẬP (INTERACTIVE LESSON + QUIZ MODE)      -->
+    <!-- ================================================================= -->
+    <section id="view-lesson" class="app-view hidden" aria-label="Bài Học và Làm Bài Tập">
+      <!-- Top Breadcrumb & Navigation Controls for Kids -->
+      <div class="lesson-nav-bar">
+        <div class="lesson-nav-left">
+          <button id="btn-lesson-back" class="btn-3d btn-back-large" type="button">
+            ⬅️ Quay lại danh sách bài
+          </button>
+          <button id="btn-lesson-home" class="btn-3d btn-home-large" type="button">
+            🏠 Trang chủ
+          </button>
+        </div>
+        <div class="lesson-topic-badge" id="lesson-header-badge">
+          <span id="lesson-topic-icon" class="lesson-topic-icon">🍎</span>
+          <div class="lesson-topic-meta">
+            <span id="lesson-grade-subject-label" class="lesson-breadcrumb-tag">Lớp 1 • Toán học</span>
+            <h2 id="lesson-topic-title" class="lesson-topic-title">Đếm số từ 0 đến 10</h2>
+          </div>
+        </div>
+        <div class="lesson-stars-status" id="lesson-stars-display">
+          ⭐⭐⭐
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs: 📖 Bài giảng lý thuyết vs 🎮 Làm bài tập -->
+      <div class="lesson-mode-tabs" role="tablist">
+        <button id="tab-btn-theory" class="btn-3d lesson-tab-btn active" type="button" role="tab" aria-selected="true">
+          📖 Bài giảng lý thuyết
+        </button>
+        <button id="tab-btn-quiz" class="btn-3d lesson-tab-btn" type="button" role="tab" aria-selected="false">
+          🎮 Làm bài tập (<span id="quiz-question-count-badge">5</span> câu)
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: 📖 BÀI GIẢNG LÝ THUYẾT -->
+      <div id="panel-theory" class="lesson-panel">
+        <div class="storybook-card">
+          <div class="storybook-header">
+            <div class="storybook-title-group">
+              <span class="storybook-mascot" id="theory-mascot">🐣</span>
+              <div>
+                <h3 id="theory-heading" class="storybook-heading">Cùng khám phá bài học nhé!</h3>
+                <p id="theory-description" class="storybook-subtitle">Đọc kỹ bài giảng hoặc bấm nút nghe cô giáo đọc bài trước khi làm bài tập nha.</p>
+              </div>
+            </div>
+            <div class="tts-controls">
+              <span class="voice-status-badge voice-status-label">👩‍🏫 Giọng Cô Giáo Dịu Dàng</span>
+              <button id="btn-tts-lesson" class="btn-3d btn-tts-read" type="button">
+                🔊 Đọc bài cho bé
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Aid Highlight Box -->
+          <div id="theory-visual-aid-box" class="visual-aid-banner">
+            <span class="visual-aid-label">👀 Minh họa dễ nhớ:</span>
+            <div id="theory-visual-aid" class="visual-aid-content">🍎🍎🍎 + 🍎🍎 = 5 quả táo</div>
+          </div>
+
+          <!-- Rich HTML Lesson Content -->
+          <div id="theory-lesson-content" class="storybook-body">
+            <!-- Populated from topic.lessonHtml -->
+          </div>
+
+          <!-- Footer Call-To-Action to start Quiz -->
+          <div class="storybook-footer">
+            <button id="btn-start-quiz-from-theory" class="btn-3d btn-primary-giant" type="button">
+              🎮 Em đã hiểu bài! Bắt đầu Làm Bài Tập ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 2: 🎮 LÀM BÀI TẬP (INTERACTIVE QUIZ ENGINE) -->
+      <div id="panel-quiz" class="lesson-panel hidden">
+        <!-- Active Question Card -->
+        <div id="quiz-active-card" class="quiz-card">
+          <!-- Quiz Progress Header -->
+          <div class="quiz-progress-header">
+            <div class="quiz-step-pill">
+              Câu hỏi <strong id="quiz-current-index">1</strong> / <strong id="quiz-total-questions">5</strong>
+            </div>
+            <div class="quiz-progress-track" aria-label="Tiến độ làm bài">
+              <div id="quiz-progress-fill" class="quiz-progress-fill" style="width: 20%"></div>
+            </div>
+            <div class="quiz-score-pill">
+              🎯 Đúng: <strong id="quiz-live-score">0</strong>
+            </div>
+          </div>
+
+          <!-- Visual Illustration Box -->
+          <div id="quiz-visual-box" class="quiz-visual-box">
+            <div id="quiz-visual-content" class="quiz-visual-content">🍎🍎🍎🍎 + 🍎🍎🍎 = ?</div>
+          </div>
+
+          <!-- Question Prompt & Helper Actions (TTS & Hint) -->
+          <div class="quiz-prompt-container">
+            <h3 id="quiz-prompt-text" class="quiz-prompt-text">
+              Trong giỏ có 4 quả táo, mẹ thêm 3 quả táo nữa. Hỏi có tất cả bao nhiêu quả táo?
+            </h3>
+            <div class="quiz-helper-buttons">
+              <button id="btn-tts-question" class="btn-3d btn-helper-tts" type="button">
+                🔊 Đọc câu hỏi
+              </button>
+              <button id="btn-show-hint" class="btn-3d btn-helper-hint" type="button">
+                💡 Gợi ý cho bé
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Hint Box -->
+          <div id="quiz-hint-box" class="quiz-hint-box hidden">
+            <span class="hint-icon">💡</span>
+            <div class="hint-text-wrap">
+              <strong>Gợi ý nhỏ của cô giáo:</strong>
+              <p id="quiz-hint-text">Hãy đếm tiếp từ 4 thêm 3 bước: 5, 6, 7!</p>
+            </div>
+          </div>
+
+          <!-- Answer Options Grid (A, B, C, D) -->
+          <div id="quiz-options-grid" class="quiz-options-grid" role="group" aria-label="Các lựa chọn trả lời">
+            <!-- Populated dynamically by js/app.js -->
+          </div>
+
+          <!-- Immediate Feedback & Explanation Banner -->
+          <div id="quiz-feedback-box" class="quiz-feedback-box hidden" role="alert">
+            <div class="feedback-main-row">
+              <span id="feedback-emoji" class="feedback-emoji">🎉</span>
+              <div class="feedback-copy">
+                <h4 id="feedback-title" class="feedback-title">Giỏi quá! Chính xác rồi! 🎉</h4>
+                <p id="feedback-explanation" class="feedback-explanation">4 + 3 = 7. Có tất cả 7 quả táo!</p>
+              </div>
+            </div>
+            <div class="feedback-actions">
+              <button id="btn-next-question" class="btn-3d btn-next-question" type="button">
+                Câu tiếp theo ➡️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- End-of-Quiz Celebration Screen -->
+        <div id="quiz-celebration-card" class="quiz-celebration-card hidden">
+          <div class="celebration-trophy-wrap">
+            <div id="celebration-mascot" class="celebration-mascot">🏆</div>
+            <div id="celebration-stars-row" class="celebration-stars-row">
+              ⭐ ⭐ ⭐
+            </div>
+          </div>
+          <h2 id="celebration-title" class="celebration-title">Xuất sắc quá bé ơi! 🎉</h2>
+          <p id="celebration-subtitle" class="celebration-subtitle">
+            Bé đã trả lời đúng <strong>5 / 5</strong> câu hỏi và nhận được <strong>3 ngôi sao vàng</strong>!
+          </p>
+
+          <div class="celebration-stats-grid">
+            <div class="celeb-stat-box">
+              <span class="celeb-stat-label">Kết quả</span>
+              <strong id="celeb-score-text" class="celeb-stat-value">5 / 5</strong>
+            </div>
+            <div class="celeb-stat-box">
+              <span class="celeb-stat-label">Sao đạt được</span>
+              <strong id="celeb-stars-text" class="celeb-stat-value">3 ⭐</strong>
+            </div>
+            <div class="celeb-stat-box">
+              <span class="celeb-stat-label">Điểm thưởng</span>
+              <strong id="celeb-xp-text" class="celeb-stat-value">+50 XP 🌟</strong>
+            </div>
+          </div>
+
+          <div id="celebration-unlocked-badge" class="celebration-unlocked-badge hidden">
+            <!-- Populated when a new sticker/badge is unlocked -->
+          </div>
+
+          <div class="celebration-actions">
+            <button id="btn-quiz-retry" class="btn-3d btn-celeb-retry" type="button">
+              🔄 Làm lại bài này
+            </button>
+            <button id="btn-quiz-review-lesson" class="btn-3d btn-celeb-theory" type="button">
+              📖 Xem lại bài giảng
+            </button>
+            <button id="btn-quiz-next-topic" class="btn-3d btn-celeb-next" type="button">
+              ➡️ Tiết học tiếp theo
+            </button>
+            <button id="btn-quiz-back-home" class="btn-3d btn-celeb-home" type="button">
+              🏠 Về trang chủ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 3: TRÒ CHƠI TOÁN NHANH 60S & GÓC KHEN THƯỞNG CỦA BÉ          -->
+    <!-- ================================================================= -->
+    <section id="view-arcade" class="app-view hidden" aria-label="Trò Chơi Toán Nhanh và Góc Khen Thưởng">
+      <div class="arcade-top-bar">
+        <button id="btn-arcade-back" class="btn-3d btn-back-large" type="button">
+          ⬅️ Quay lại Bài Học
+        </button>
+        <div class="arcade-subtabs">
+          <button id="arcade-tab-game" class="btn-3d arcade-subtab active" type="button">
+            ⚡ Thử Thách Tính Nhanh 60 Giây
+          </button>
+          <button id="arcade-tab-rewards" class="btn-3d arcade-subtab" type="button">
+            🏆 Góc Khen Thưởng &amp; Hồ Sơ Của Bé
+          </button>
+        </div>
+      </div>
+
+      <div class="arcade-layout-grid">
+        <!-- PART A: ⚡ THỬ THÁCH TÍNH NHANH 60 GIÂY (LỚP 1 & LỚP 2) -->
+        <div id="arcade-game-panel" class="arcade-panel-card">
+          <div class="arcade-card-header">
+            <span class="arcade-header-icon">⚡</span>
+            <div>
+              <h2 class="arcade-card-title">Thử Thách Tính Nhanh 60 Giây</h2>
+              <p class="arcade-card-subtitle">Chọn cấp độ Lớp 1 hoặc Lớp 2 của bé và giải thật nhiều phép tính trong 60 giây nhé!</p>
+            </div>
+          </div>
+
+          <!-- Grade Level Selector for Speed Math (Lớp 1 & Lớp 2 ONLY) -->
+          <div id="speed-grade-selector" class="speed-grade-selector" role="group" aria-label="Chọn lớp cho trò chơi Toán nhanh">
+            <button class="btn-3d speed-grade-btn active" type="button" data-grade="1">
+              🐣 Lớp 1 (Cộng trừ phạm vi 20)
+            </button>
+            <button class="btn-3d speed-grade-btn" type="button" data-grade="2">
+              🐰 Lớp 2 (Cộng trừ 100 &amp; Bảng nhân chia 2, 5)
+            </button>
+          </div>
+
+          <!-- Speed Math HUD -->
+          <div class="speed-hud">
+            <div class="hud-box hud-timer">
+              <span class="hud-label">⏱️ Thời gian</span>
+              <strong id="speed-time-left" class="hud-value">60s</strong>
+            </div>
+            <div class="hud-box hud-score">
+              <span class="hud-label">🎯 Điểm số</span>
+              <strong id="speed-current-score" class="hud-value">0</strong>
+            </div>
+            <div class="hud-box hud-streak">
+              <span class="hud-label">🔥 Chuỗi đúng</span>
+              <strong id="speed-current-combo" class="hud-value">0</strong>
+            </div>
+            <div class="hud-box hud-best">
+              <span class="hud-label">👑 Kỷ lục Lớp <span id="speed-best-grade-label">1</span></span>
+              <strong id="speed-high-score" class="hud-value">0</strong>
+            </div>
+          </div>
+
+          <!-- Timer Progress Bar -->
+          <div class="speed-timer-track">
+            <div id="speed-timer-bar" class="speed-timer-bar" style="width: 100%"></div>
+          </div>
+
+          <!-- Speed Math Stage: Start / Playing / Finished -->
+          <div id="speed-stage-idle" class="speed-stage">
+            <div class="speed-idle-illustration">🚀 🔢 🌟</div>
+            <h3 id="speed-mode-title" class="speed-stage-title">Sẵn sàng chinh phục Toán Lớp 1 🐣 chưa bé?</h3>
+            <p id="speed-mode-desc" class="speed-stage-desc">
+              Mỗi câu trả lời đúng được <strong>+10 điểm</strong>. Trả lời đúng liên tiếp 5 câu sẽ được thưởng thêm <strong>+1 ngôi sao ⭐</strong> vào bộ sưu tập!
+            </p>
+            <button id="btn-speed-start" class="btn-3d btn-primary-giant" type="button">
+              ▶️ Bắt Đầu Chơi Ngay!
+            </button>
+          </div>
+
+          <div id="speed-stage-play" class="speed-stage hidden">
+            <div id="speed-question-box" class="speed-question-box">
+              <span id="speed-question-visual" class="speed-question-visual">🍎 8 + 7 = ?</span>
+              <div id="speed-question-text" class="speed-question-text">8 + 7 = ?</div>
+            </div>
+            <div id="speed-options-grid" class="speed-options-grid">
+              <!-- 4 big answer buttons generated by js/app.js -->
+            </div>
+            <div id="speed-live-feedback" class="speed-live-feedback" aria-live="polite">
+              Chọn đáp án đúng thật nhanh nhé! ⚡
+            </div>
+          </div>
+
+          <div id="speed-stage-result" class="speed-stage hidden">
+            <div class="speed-result-icon">🏅</div>
+            <h3 id="speed-result-title" class="speed-stage-title">Hết giờ rồi! Bé làm rất tốt! 🎉</h3>
+            <p id="speed-result-summary" class="speed-stage-desc">
+              Bé giải đúng <strong>12</strong> phép tính, đạt <strong>120 điểm</strong> và nhận thêm <strong>+2 ⭐</strong>!
+            </p>
+            <div class="speed-result-actions">
+              <button id="btn-speed-replay" class="btn-3d btn-primary-giant" type="button">
+                🔄 Chơi Lại Lần Nữa
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: 🏆 GÓC KHEN THƯỞNG & HỒ SƠ CỦA BÉ -->
+        <div id="arcade-rewards-panel" class="arcade-panel-card">
+          <div class="arcade-card-header">
+            <span class="arcade-header-icon">🏆</span>
+            <div>
+              <h2 class="arcade-card-title">Góc Khen Thưởng &amp; Hồ Sơ Của Bé</h2>
+              <p class="arcade-card-subtitle">Tùy chỉnh hình đại diện đáng yêu và sưu tầm trọn bộ huy hiệu chăm học!</p>
+            </div>
+          </div>
+
+          <!-- Student Profile Editor Card -->
+          <div class="profile-editor-card">
+            <div class="profile-current-display">
+              <div id="profile-big-avatar" class="profile-big-avatar">🐱</div>
+              <div class="profile-form-group">
+                <label for="input-student-nickname" class="profile-label">✏️ Tên thân mật của bé:</label>
+                <div class="profile-input-row">
+                  <input
+                    id="input-student-nickname"
+                    type="text"
+                    class="profile-name-input"
+                    maxlength="24"
+                    placeholder="Nhập tên của bé..."
+                    value="Bé Chăm Học"
+                  />
+                  <button id="btn-save-profile" class="btn-3d btn-save-profile" type="button">
+                    💾 Lưu tên
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="avatar-picker-section">
+              <span class="profile-label">🎭 Chọn thú cưng đồng hành cùng bé:</span>
+              <div id="avatar-picker-grid" class="avatar-picker-grid" role="radiogroup" aria-label="Chọn hình đại diện">
+                <!-- Populated by js/app.js: 🐱 🐶 🐼 🐰 🦊 🦁 🐣 🐬 🦄 🦖 -->
+              </div>
+            </div>
+
+            <!-- Overall Progress Stats -->
+            <div class="profile-stats-grid">
+              <div class="p-stat-card">
+                <span class="p-stat-icon">⭐</span>
+                <div>
+                  <strong id="profile-total-stars" class="p-stat-num">0</strong>
+                  <span class="p-stat-text">Tổng số sao</span>
+                </div>
+              </div>
+              <div class="p-stat-card">
+                <span class="p-stat-icon">📚</span>
+                <div>
+                  <strong id="profile-completed-topics" class="p-stat-num">0</strong>
+                  <span class="p-stat-text">Tiết đã hoàn thành</span>
+                </div>
+              </div>
+              <div class="p-stat-card">
+                <span class="p-stat-icon">🔥</span>
+                <div>
+                  <strong id="profile-streak-count" class="p-stat-num">1</strong>
+                  <span class="p-stat-text">Chuỗi chăm chỉ</span>
+                </div>
+              </div>
+              <div class="p-stat-card">
+                <span class="p-stat-icon">🏅</span>
+                <div>
+                  <strong id="profile-badges-unlocked" class="p-stat-num">1 / 9</strong>
+                  <span class="p-stat-text">Huy hiệu đã mở</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges & Stickers Showcase Grid -->
+          <div class="badges-section">
+            <h3 class="badges-heading">🌟 Bộ Sưu Tập Huy Hiệu &amp; Nhãn Dán</h3>
+            <div id="badges-collection-grid" class="badges-collection-grid">
+              <!-- Populated by js/app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>
+      🌟 <strong>N-Book Kids</strong> — Nền tảng học tập tương tác Tiểu học <strong>Lớp 1 &amp; Lớp 2</strong> (100 Tiết Học • 500 Câu Hỏi • Giọng Cô Giáo Tiếng Việt Dịu Dàng)
+    </p>
+  </footer>
+
+  <!-- Curriculum Data Scripts (Lớp 1 in curriculum-123.js, Lớp 2 in curriculum-g2.js) -->
+  <script src="js/curriculum-123.js"></script>
+  <script src="js/curriculum-g2.js"></script>
+  <!-- Main Application Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
