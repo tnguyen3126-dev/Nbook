@@ -379,15 +379,24 @@
      - Ưu tiên giọng Nữ Tiếng Việt: HoaiMy, Linh (iOS/iPad), Google Tiếng Việt,
        vi-VN-Standard-A, vi-VN-Wavenet-A, vi-VN-Wavenet-C, An, My, Nữ, Female.
      - Loại trừ giọng Nam: NamMinh, Male, Standard-B, Standard-D.
-     - Fallback sang Cloud Vietnamese Female TTS (translate_tts tl=vi) qua
-       HTML5 Audio chia đoạn ngắn nếu máy không có sẵn voice vi-VN hoặc khi
-       chọn chế độ "👩‍🏫 Giọng Cô Giáo (Chuẩn Tiếng Việt)".
+     - Fallback sang Cloud Vietnamese Female TTS (googleapis gtx + tw-ob) qua
+       HTML5 Audio chia đoạn ngắn, tương thích HTTPS Render & iPad Safari 12.
      ------------------------------------------------------------------------ */
-  const TTS_CLOUD_URL = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=';
+  const TTS_CLOUD_URL = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=vi&client=gtx&q=';
+  const TTS_CLOUD_BACKUP = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=';
   const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   let speechToken = 0;
   let ttsAudio = null;
   let audioUnlocked = false;
+
+  function getOrCreateTtsAudio() {
+    if (!ttsAudio) {
+      ttsAudio = new Audio();
+      ttsAudio.setAttribute('playsinline', '');
+      ttsAudio.preload = 'auto';
+    }
+    return ttsAudio;
+  }
 
   function getVietnameseVoices() {
     if (!('speechSynthesis' in window)) return [];
@@ -566,9 +575,9 @@
       if (onSpeakBtn) return;
 
       try {
-        if (!ttsAudio) ttsAudio = new Audio();
-        ttsAudio.src = SILENT_WAV;
-        const p = ttsAudio.play();
+        const audio = getOrCreateTtsAudio();
+        audio.src = SILENT_WAV;
+        const p = audio.play();
         if (p && p.catch) p.catch(function () {});
       } catch (err) {
         // ignore
@@ -663,51 +672,58 @@
   }
 
   function speakWithCloudTeacher(chunks, token) {
-    if (!ttsAudio) ttsAudio = new Audio();
-    let i = 0;
+    const audio = getOrCreateTtsAudio();
 
     function fallbackWhenOffline(remainingChunks) {
       if (token !== speechToken) return;
       const viVoice = pickTeacherVoice();
       if (viVoice) {
         speakWithVietnameseVoice(remainingChunks, viVoice, token);
-      } else if ('speechSynthesis' in window) {
-        // Offline last-resort: force lang='vi-VN' without English voice override
-        speakWithVietnameseVoice(remainingChunks, null, token);
       } else {
         finishSpeaking(token);
-        showToast('📢 Thiết bị chưa kết nối mạng để phát Giọng Cô Giáo Tiếng Việt.');
+        showToast('📢 Không kết nối được Giọng Cô Giáo. Bé hãy kiểm tra mạng hoặc bật tiếng nhé!');
       }
     }
 
-    function next() {
+    function playChunk(idx, useBackup) {
       if (token !== speechToken) return;
-      if (i >= chunks.length) {
+      if (idx >= chunks.length) {
         finishSpeaking(token);
         return;
       }
-      const idx = i;
-      i += 1;
+
       let handled = false;
+      const baseUrl = useBackup ? TTS_CLOUD_BACKUP : TTS_CLOUD_URL;
+
       const onFail = function () {
         if (handled || token !== speechToken) return;
         handled = true;
-        fallbackWhenOffline(chunks.slice(idx));
+        if (!useBackup) {
+          playChunk(idx, true);
+        } else {
+          fallbackWhenOffline(chunks.slice(idx));
+        }
       };
-      ttsAudio.onended = function () {
+
+      audio.onended = function () {
+        if (handled || token !== speechToken) return;
         handled = true;
-        next();
+        playChunk(idx + 1, false);
       };
-      ttsAudio.onerror = onFail;
-      ttsAudio.src = TTS_CLOUD_URL + encodeURIComponent(chunks[idx]);
+      audio.onerror = onFail;
+      audio.src = baseUrl + encodeURIComponent(chunks[idx]);
+
       try {
-        const p = ttsAudio.play();
-        if (p && p.catch) p.catch(onFail);
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(onFail);
+        }
       } catch (e) {
         onFail();
       }
     }
-    next();
+
+    playChunk(0, false);
   }
 
   function speakTeacher(rawText, triggerBtn) {
